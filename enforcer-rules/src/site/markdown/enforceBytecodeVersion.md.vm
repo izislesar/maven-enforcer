@@ -40,7 +40,7 @@ The following parameters are supported by this rule:
 - **scopes** - a list of scopes (e.g. test, provided) to include when scanning artifacts
 - **ignoredScopes** - a list of scopes (e.g. test, provided) to ignore when scanning artifacts
 - **ignoreOptionals** - a boolean, if `true` all dependencies which have `<optional>true</optional`&gt; are ignored.
-- **searchTransitive** - a boolean, specify if transitive dependencies should be searched (default) or only look at direct dependencies.
+- **searchTransitive** - a boolean, specify if transitive dependencies should be searched (default) or only look at direct dependencies. When `false`, the rule checks only files already resolved by Maven. It warns and skips a direct dependency if its file is unavailable, for example during `validate` in a reactor build.
 - **strict** - a boolean, if `true` process module-info and Multi-Release JAR classes, including `META-INF/versions/N/` entries nested below another directory, which a Multi-Release JAR never loads
 - **processOncePerSession** - a boolean (by default **true**), optimize and process same JAR only once per session
 # Note Sample Plugin Configuration:

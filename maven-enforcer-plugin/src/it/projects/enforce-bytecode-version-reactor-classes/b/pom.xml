@@ -29,6 +29,10 @@ under the License.
 
   <artifactId>b</artifactId>
 
+  <properties>
+    <checkTransitive>true</checkTransitive>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>org.apache.maven.its.enforcer</groupId>
@@ -52,6 +56,7 @@ under the License.
               <rules>
                 <enforceBytecodeVersion>
                   <maxJdkVersion>8</maxJdkVersion>
+                  <searchTransitive>${checkTransitive}</searchTransitive>
                 </enforceBytecodeVersion>
               </rules>
             </configuration>

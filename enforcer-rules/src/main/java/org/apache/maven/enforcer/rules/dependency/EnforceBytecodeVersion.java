@@ -318,14 +318,13 @@ public class EnforceBytecodeVersion extends AbstractStandardEnforcerRule {
             return null;
         }
         File f = d.getArtifact().getFile();
-        if (f == null && !searchTransitive) {
-            f = resolverUtil.resolveArtifact(d.getArtifact()).getFile();
-        }
         getLog().debug("isBadDependency() a:" + d + " Artifact getFile():"
                 + d.getArtifact().getFile());
         if (f == null) {
-            // This happens if someone defines dependencies instead of dependencyManagement in a pom file
-            // which packaging type is pom.
+            if (!searchTransitive) {
+                getLog().warn("Skipping bytecode check for " + ArtifactIdUtils.toId(d.getArtifact())
+                        + ": no artifact file is available.");
+            }
             return null;
         }
         if (!f.isDirectory() && !f.getName().endsWith(".jar")) {

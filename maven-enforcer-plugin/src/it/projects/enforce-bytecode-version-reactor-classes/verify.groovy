@@ -19,5 +19,6 @@
 
 def text = new File(basedir, 'build.log').getText('UTF-8')
 
+assert text.contains('[WARNING] Skipping bytecode check for org.apache.maven.its.enforcer:a:jar:1.0: no artifact file is available.')
 assert text.contains('Found Banned Dependency: org.apache.maven.its.enforcer:a:jar:1.0')
 assert text.contains('Restricted to JDK 8 yet org.apache.maven.its.enforcer:a:jar:1.0 contains org/example/a/A.class targeted to JDK 11')
